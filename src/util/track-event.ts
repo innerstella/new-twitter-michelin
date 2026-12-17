@@ -10,7 +10,8 @@ export type TrackEventName =
   | 'view_hotpot_recipe' // 훠궈 소스 상세 조회
   | 'click_shop' // 소상공인 가게 카드·지도 마커 클릭
   | 'click_banner' // 홈 배너 클릭
-  | 'click_coffee'; // 커피 후원 버튼 클릭
+  | 'click_coffee' // 커피 후원 버튼 클릭
+  | 'toggle_theme'; // 다크모드 전환 (푸터 버튼)
 
 export default function trackEvent(
   name: TrackEventName,

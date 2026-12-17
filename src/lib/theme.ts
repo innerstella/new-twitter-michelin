@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import trackEvent from '../util/track-event';
 
 /**
  * 다크모드 (#54)
@@ -61,6 +62,7 @@ export const useTheme = () => {
     }
     applyTheme(next);
     setTheme(next);
+    trackEvent('toggle_theme', { theme: next });
   }, []);
 
   return { theme, toggleTheme };
