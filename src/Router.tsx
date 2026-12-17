@@ -6,6 +6,7 @@ import HomePage from './pages/home';
 import HotpotPage from './pages/hotpot';
 import HotpotDetailPage from './pages/hotpot/detail';
 import LogPage from './pages/log';
+import NotFoundPage from './pages/not-found';
 import PrivacyPage from './pages/privacy';
 import RecommendPage from './pages/recommend';
 import SmallShopPage from './pages/small-shop';
@@ -24,6 +25,7 @@ const AppRouter = () => {
         <Route path="/smallshop" element={<SmallShopPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );

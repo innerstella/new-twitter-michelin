@@ -1,5 +1,5 @@
 import { Badge, CheckboxGroup } from '@radix-ui/themes';
-import { doc, getDoc, increment, updateDoc } from 'firebase/firestore';
+import { doc, getDoc, increment, updateDoc } from 'firebase/firestore/lite';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';

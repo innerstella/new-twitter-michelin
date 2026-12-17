@@ -1,16 +1,26 @@
-import { useLocation } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 import PlaceSearch from '../../components/PlaceSearch';
+import Seo from '../../components/Seo';
+import groupData from '../../data/group.json';
 import Template from '../../templates';
+import NotFoundPage from '../not-found';
 import Bar from './components/Bar';
 import TagList from './components/TagList';
 
 const GroupPage = () => {
-  const location = useLocation();
-  const group = location.state.group;
+  // 그룹 목록을 거치지 않고 주소로 바로 들어와도(크롤러 포함) 동작하도록 주소에서 이름을 읽는다
+  const { name } = useParams<{ name: string }>();
+  const group = groupData.find((elem) => elem.name === name)?.name;
+
+  if (!group) return <NotFoundPage />;
 
   return (
     <Template>
+      <Seo
+        title={`${group} 맛집`}
+        description={`${group} 관련해 트위터(X)에서 언급된 맛집을 해시태그로 찾아보세요.`}
+      />
       <MainContainer>
         <Bar title={`# ${group}`} />
         <PlaceSearch page="group" group={group} />

@@ -7,10 +7,15 @@ import KeywordList from './components/KeywordList';
 import PopularList from './components/PopularList';
 import SearchBar from './components/SearchBar';
 import TotalList from './components/TotalList';
+import Seo from '../../components/Seo';
 
 const HotpotPage = () => {
   return (
     <Template>
+      <Seo
+        title="훠궈 소스 백과사전"
+        description="훠궈 소스 조합 레시피를 모아 둔 백과사전입니다. 전체·인기 소스와 키워드로 레시피를 찾아보세요."
+      />
       <HotpotPageWrapper>
         <Bar title="🍲 훠궈 소스 백과사전" />
         <Spacer height="20px" />

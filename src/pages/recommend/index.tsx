@@ -5,6 +5,7 @@ import groupData from '../../data/group.json';
 import { MainContainer } from '../../styles/main';
 import Template from '../../templates';
 import Bar from '../group/components/Bar';
+import Seo from '../../components/Seo';
 
 const RecommendPage = () => {
   const navigate = useNavigate();
@@ -34,6 +35,10 @@ const RecommendPage = () => {
 
   return (
     <Template>
+      <Seo
+        title="추천 해시태그"
+        description="트위터 맛집 검색에 쓰기 좋은 추천 해시태그 모음입니다. 해시태그를 눌러 트위터(X)의 맛집 후기를 바로 찾아보세요."
+      />
       <MainContainer>
         <Bar title="✨ 추천 해시태그 보기" />
         <Button

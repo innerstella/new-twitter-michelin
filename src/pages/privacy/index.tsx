@@ -3,10 +3,15 @@ import { Text } from '@radix-ui/themes';
 import styled from 'styled-components';
 import Template from '../../templates';
 import Bar from '../group/components/Bar';
+import Seo from '../../components/Seo';
 
 const PrivacyPage = () => {
   return (
     <Template>
+      <Seo
+        title="개인정보처리방침"
+        description="트위터 맛집 검색기의 개인정보처리방침입니다. 수집하는 정보, 쿠키와 광고(Google AdSense) 사용에 대해 안내합니다."
+      />
       <PrivacyContainer>
         <Bar title="개인정보처리방침" />
         <Section>
