@@ -12,6 +12,7 @@ import { ShopCard } from './components/shop-card';
 import ShopListSheet from './components/shop-list-sheet';
 import useFetchShops from './hooks/useFetchShops';
 import LOCATION_ICON from './location.svg';
+import Seo from '../../components/Seo';
 
 const SmallShopPage = () => {
   const { shops, isLoading } = useFetchShops();
@@ -29,6 +30,10 @@ const SmallShopPage = () => {
 
   return (
     <Template>
+      <Seo
+        title="소상공인 가게 찾기"
+        description="트위터(X)에서 소개된 소상공인 가게를 지도와 목록으로 찾아볼 수 있습니다."
+      />
       <MainContainer>
         <Bar title="🔔 딸랑! 소상공인 가게 찾기" />
         <Noti

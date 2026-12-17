@@ -27,7 +27,8 @@ const ShopMap = ({ data }: { data: Shop[] }) => {
   const markersRef = useRef<any[]>([]);
   const selectedOverlayRef = useRef<any>(null);
   const dataRef = useRef<Shop[]>(data);
-  const { selectedShop, currentLocation, setSelectedShop } = useShopFilterStore();
+  const { selectedShop, currentLocation, setSelectedShop } =
+    useShopFilterStore();
   const setSelectedShopRef = useRef(setSelectedShop);
   setSelectedShopRef.current = setSelectedShop;
 
@@ -60,6 +61,8 @@ const ShopMap = ({ data }: { data: Shop[] }) => {
   // 지도 초기화 (한 번만)
   useEffect(() => {
     if (!mapRef.current) return;
+    // 프리렌더링(react-snap) 중에는 지도 SDK를 불러오지 않는다. 스냅샷에 SDK 스크립트와 지도 DOM이 남지 않게 하기 위함.
+    if (navigator.userAgent === 'ReactSnap') return;
 
     loadKakaoMapScript()
       .then(() => {

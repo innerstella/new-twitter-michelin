@@ -1,5 +1,7 @@
 import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+// Firestore Lite: 실시간 연결 없이 REST로 읽고 쓴다. 이 앱은 getDocs/getDoc/updateDoc만 쓰고,
+// 연결이 계속 열려 있으면 프리렌더링(react-snap)이 끝나지 않아서 Lite를 쓴다.
+import { getFirestore } from 'firebase/firestore/lite';
 
 const firebaseConfig = {
   apiKey: process.env.REACT_APP_HOTPOT_FIREBASE_API_KEY,

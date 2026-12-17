@@ -4,6 +4,7 @@ import { MainContainer } from '../../styles/main';
 import Template from '../../templates';
 import Bar from '../group/components/Bar';
 import LOG_DATA from './data';
+import Seo from '../../components/Seo';
 
 const LogPage = () => {
   const getColor = (type: string) => {
@@ -18,6 +19,10 @@ const LogPage = () => {
   };
   return (
     <Template>
+      <Seo
+        title="업데이트 로그"
+        description="트위터 맛집 검색기의 기능 추가와 변경 내역입니다."
+      />
       <MainContainer>
         <Bar title="📝 업데이트 로그" />
         <Callout.Root color="yellow" size="1" style={{ width: '100%' }}>

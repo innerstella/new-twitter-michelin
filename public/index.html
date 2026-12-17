@@ -5,10 +5,7 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="트위터에서 언급된 맛집을 검색할 수 있는 서비스입니다."
-    />
+    <!-- description과 title은 페이지마다 react-helmet-async(src/components/Seo.tsx)로 지정 -->
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <title>트위터 맛집 검색기</title>
@@ -43,8 +40,10 @@
       name="twitter:image"
       content="https://github.com/innerstella/new-twitter-michelin/blob/main/public/opengraph.png?raw=true"
     />
+    <!-- 외부 스크립트에 붙은 data-snap-skip: 프리렌더링 중에는 실행하지 않고, 스냅샷 후 원래대로 복원 (scripts/snap.js) -->
     <!-- Google Adsense -->
     <script
+      data-snap-skip
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2200970422276014"
       crossorigin="anonymous"
@@ -52,10 +51,11 @@
     <meta name="google-adsense-account" content="ca-pub-2200970422276014" />
     <!-- Google tag (gtag.js) -->
     <script
+      data-snap-skip
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-HBL140SV1C"
     ></script>
-    <script>
+    <script data-snap-skip>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
@@ -74,8 +74,8 @@
     <div id="root"></div>
   </body>
 
-  <script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
-  <script type="text/javascript">
+  <script data-snap-skip src="//wcs.naver.net/wcslog.js"></script>
+  <script data-snap-skip>
     if (!wcs_add) var wcs_add = {};
     wcs_add['wa'] = '1cee89190c33c50';
     if (window.wcs) {

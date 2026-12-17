@@ -4,10 +4,15 @@ import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import Template from '../../templates';
 import Bar from '../group/components/Bar';
+import Seo from '../../components/Seo';
 
 const AboutPage = () => {
   return (
     <Template>
+      <Seo
+        title="서비스 소개"
+        description="트위터 맛집 검색기는 트위터(X)의 솔직한 맛집 후기를 쉽게 찾을 수 있도록 돕는 서비스입니다. 서비스 소개와 문의 방법을 안내합니다."
+      />
       <AboutContainer>
         <Bar title="서비스 소개" />
 
