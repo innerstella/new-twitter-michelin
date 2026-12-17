@@ -47,7 +47,7 @@ export default PopupBanner;
 const Overlay = styled.div`
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--tm-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -56,10 +56,10 @@ const Overlay = styled.div`
 
 const Modal = styled.div`
   width: 320px;
-  background-color: #fff;
+  background-color: var(--tm-surface);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 32px var(--tm-shadow-strong);
 `;
 
 const ImageWrapper = styled.div`
@@ -76,7 +76,7 @@ const ButtonRow = styled.div`
   display: flex;
   align-items: center;
   height: 52px;
-  border-top: 1px solid #e8e8e8;
+  border-top: 1px solid var(--tm-border-strong);
 `;
 
 const ActionButton = styled.button`
@@ -86,19 +86,19 @@ const ActionButton = styled.button`
   border: none;
   font-size: 14px;
   font-weight: 600;
-  color: #222;
+  color: var(--tm-text-strong);
   cursor: pointer;
   font-family: 'SUIT', sans-serif;
 
   &:hover {
-    background-color: #f5f5f5;
+    background-color: var(--tm-surface-hover);
   }
 `;
 
 const Divider = styled.div`
   width: 1px;
   height: 24px;
-  background-color: #e8e8e8;
+  background-color: var(--tm-border-strong);
 `;
 
 const CloseButton = styled.button`
@@ -107,11 +107,11 @@ const CloseButton = styled.button`
   background: none;
   border: none;
   font-size: 14px;
-  color: #888;
+  color: var(--tm-text-muted);
   cursor: pointer;
   font-family: 'SUIT', sans-serif;
 
   &:hover {
-    background-color: #f5f5f5;
+    background-color: var(--tm-surface-hover);
   }
 `;

@@ -26,7 +26,7 @@ export default TagList;
 const TagContainer = styled.div`
   font-family: 'SUIT', sans-serif;
   .title {
-    color: #000;
+    color: var(--tm-text);
     font-size: 20px;
     font-style: normal;
     font-weight: 700;

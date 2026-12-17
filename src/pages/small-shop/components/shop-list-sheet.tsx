@@ -117,9 +117,9 @@ const Sheet = styled(motion.div)`
   bottom: 0;
   width: 100%;
   height: ${SHEET_HEIGHT}px;
-  background: #fff;
+  background: var(--tm-surface);
   border-radius: 16px 16px 0 0;
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 -2px 12px var(--tm-shadow);
   pointer-events: all;
   cursor: grab;
   &:active {
@@ -130,7 +130,7 @@ const Sheet = styled(motion.div)`
 const Handle = styled.div`
   width: 40px;
   height: 4px;
-  background: #ddd;
+  background: var(--tm-handle);
   border-radius: 2px;
   margin: 12px auto;
   cursor: grab;

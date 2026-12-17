@@ -63,7 +63,7 @@ const LogoContainer = styled.div`
       height: 20px;
     }
     .title {
-      color: #4a5568;
+      color: var(--tm-text-secondary);
       font-size: 16px;
       font-style: normal;
       font-weight: 600;

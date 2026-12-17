@@ -4,7 +4,7 @@ export const MainContainer = styled.div`
   width: 100%;
   height: 100dvh;
   padding: 0 25px;
-  background-color: #fafafa;
+  background-color: var(--tm-bg);
   font-family: 'SUIT', sans-serif;
 
   .margin35 {

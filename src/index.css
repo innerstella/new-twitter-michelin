@@ -11,3 +11,64 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/*
+ * 색상 토큰 (#54 다크모드)
+ * 테마는 <html>의 class(light/dark)로 정한다. public/index.html의 인라인 스크립트가 첫 화면 전에 지정하고,
+ * Radix Themes도 같은 class(.dark)를 따른다. 테마 전환은 src/lib/theme.ts.
+ */
+:root {
+  --tm-bg: #fafafa; /* 페이지 배경 */
+  --tm-outer: gray; /* 넓은 화면에서 본문 바깥 배경 */
+  --tm-surface: #fff; /* 카드·입력창·팝업 */
+  --tm-surface-hover: #f5f5f5;
+  --tm-surface-accent: #fff5f5; /* 검색 결과 hover (훠궈) */
+  --tm-text: #000;
+  --tm-text-strong: #222;
+  --tm-text-secondary: #4a5568;
+  --tm-text-subtle: #718096;
+  --tm-text-muted: #888;
+  --tm-text-faint: #a0aec0;
+  --tm-text-fainter: #cbd5e0;
+  --tm-border: #f0f0f0;
+  --tm-border-strong: #e8e8e8;
+  --tm-input-border: #d9d9d9;
+  --tm-handle: #ddd;
+  --tm-skeleton: #f0f0f0;
+  --tm-skeleton-highlight: #e0e0e0;
+  --tm-overlay: rgba(0, 0, 0, 0.5);
+  --tm-shadow: rgba(0, 0, 0, 0.1);
+  --tm-shadow-strong: rgba(0, 0, 0, 0.2);
+  color-scheme: light;
+}
+
+html.dark {
+  --tm-bg: #121212;
+  --tm-outer: #000;
+  --tm-surface: #1e1e1e;
+  --tm-surface-hover: #2a2a2a;
+  --tm-surface-accent: #3a1f1f;
+  --tm-text: #f5f5f5;
+  --tm-text-strong: #eee;
+  --tm-text-secondary: #cbd5e0;
+  --tm-text-subtle: #a0aec0;
+  --tm-text-muted: #9e9e9e;
+  --tm-text-faint: #8a94a6;
+  --tm-text-fainter: #5f6b7a;
+  --tm-border: #2c2c2c;
+  --tm-border-strong: #333;
+  --tm-input-border: #444;
+  --tm-handle: #555;
+  --tm-skeleton: #2a2a2a;
+  --tm-skeleton-highlight: #383838;
+  --tm-overlay: rgba(0, 0, 0, 0.7);
+  --tm-shadow: rgba(0, 0, 0, 0.5);
+  --tm-shadow-strong: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+/* 회색(#4A5568) 단색 아이콘·검은 X 로고는 다크모드에서 밝게 */
+html.dark img[src^='/assets/icon/'],
+html.dark img[src*='x-logo'] {
+  filter: brightness(0) invert(0.85);
+}
