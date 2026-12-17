@@ -8,6 +8,7 @@ import NotFoundPage from '../../not-found';
 import Bar from '../../group/components/Bar';
 import { db } from '../fbase';
 import { Recipe } from '../types';
+import trackEvent from '../../../util/track-event';
 
 const HotpotDetailPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -38,6 +39,10 @@ const HotpotDetailPage = () => {
           id: snap.id,
           ...(data as Omit<Recipe, 'id' | 'ingredient'>),
           ingredient,
+        });
+        trackEvent('view_hotpot_recipe', {
+          recipe_id: snap.id,
+          recipe_name: data?.name ?? '',
         });
         await updateDoc(ref, { view: increment(1) });
       } else {

@@ -7,6 +7,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { BANNER_LIST } from '../../../data/banner';
+import trackEvent from '../../../util/track-event';
 
 const Banner = () => {
   const bannerSettings = {
@@ -24,7 +25,13 @@ const Banner = () => {
       <Swiper {...bannerSettings}>
         {BANNER_LIST.map((banner) => (
           <SwiperSlide key={banner.id}>
-            <Link to={banner.link} target="_blank">
+            <Link
+              to={banner.link}
+              target="_blank"
+              onClick={() =>
+                trackEvent('click_banner', { banner_name: banner.name })
+              }
+            >
               <img className="banner" src={banner.image} alt={banner.name} />
             </Link>
           </SwiperSlide>

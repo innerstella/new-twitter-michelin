@@ -3,6 +3,7 @@ import { Box, Card, Flex, Text } from '@radix-ui/themes';
 import { Shop } from '../../../model/shop';
 import { useShopFilterStore } from '../../../store/shopFilterStore';
 import X_LOGO from '../x-logo.svg';
+import trackEvent from '../../../util/track-event';
 
 interface ShopCardProps {
   shop: Shop;
@@ -22,7 +23,11 @@ export const ShopCard = ({ shop, isOffline }: ShopCardProps) => {
         cursor: 'pointer',
         backgroundColor: isSelected ? 'var(--green-5)' : 'white',
       }}
-      onClick={() => setSelectedShop(isSelected ? null : shop)}
+      onClick={() => {
+        if (!isSelected)
+          trackEvent('click_shop', { shop_name: shop.name, source: 'list' });
+        setSelectedShop(isSelected ? null : shop);
+      }}
     >
       <Flex
         direction="column"

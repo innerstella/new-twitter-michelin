@@ -3,6 +3,7 @@ import { FormEvent, useState } from 'react';
 import { styled } from 'styled-components';
 import makeGroupLink from '../util/make-group-link';
 import makeTotalLink from '../util/make-total-link';
+import trackEvent from '../util/track-event';
 import { Title } from './Title';
 
 type Props = {
@@ -27,9 +28,15 @@ const PlaceSearch = ({ page, group }: Props) => {
       });
     } else {
       if (page === 'home') {
+        trackEvent('search_x', { search_term: keyword, search_scope: 'all' });
         makeTotalLink(keyword);
       }
       if (page === 'group' && group) {
+        trackEvent('search_x', {
+          search_term: keyword,
+          search_scope: 'group',
+          group,
+        });
         makeGroupLink({ group: group, keyword: keyword });
       }
     }
