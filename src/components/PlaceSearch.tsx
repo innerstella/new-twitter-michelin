@@ -63,7 +63,7 @@ export default PlaceSearch;
 
 const SearchContainer = styled.div`
   .text-home {
-    color: #000;
+    color: var(--tm-text);
     font-size: 32px;
     font-style: normal;
     font-weight: 800;
@@ -71,7 +71,7 @@ const SearchContainer = styled.div`
     margin-bottom: 40px;
   }
   .text-group {
-    color: #000;
+    color: var(--tm-text);
     font-size: 24px;
     font-style: normal;
     font-weight: 800;
@@ -79,7 +79,7 @@ const SearchContainer = styled.div`
     margin-bottom: 35px;
   }
   .search-box {
-    border-bottom: 3px solid #4a5568;
+    border-bottom: 3px solid var(--tm-text-secondary);
     width: 100%;
     display: flex;
     padding-bottom: 5px;
@@ -96,7 +96,7 @@ const SearchContainer = styled.div`
     display: flex;
     align-items: center;
     .info-text {
-      color: #4a5568;
+      color: var(--tm-text-secondary);
       font-size: 14px;
     }
   }

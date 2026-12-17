@@ -10,7 +10,7 @@ export const SubTitle = ({ children }: SubTitleProps) => {
 }
 
 const Text = styled.h1`
-  color: #000;
+  color: var(--tm-text);
   font-size: 24px;
   font-style: normal;
   font-weight: 800;

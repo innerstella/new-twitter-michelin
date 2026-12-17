@@ -89,12 +89,12 @@ const Input = styled.input`
   height: 48px;
   padding: 0 16px;
   box-sizing: border-box;
-  border: 1px solid #d9d9d9;
+  border: 1px solid var(--tm-input-border);
   border-radius: 12px;
   font-family: "SUIT", sans-serif;
   font-size: 14px;
   outline: none;
-  background: #fff;
+  background: var(--tm-surface);
 
   &:focus {
     border-color: #bc1d1b;
@@ -106,10 +106,10 @@ const Dropdown = styled.ul`
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  background: #fff;
-  border: 1px solid #e0e0e0;
+  background: var(--tm-surface);
+  border: 1px solid var(--tm-input-border);
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px var(--tm-shadow);
   list-style: none;
   margin: 0;
   padding: 6px 0;
@@ -125,7 +125,7 @@ const DropdownItem = styled.li`
   cursor: pointer;
 
   &:hover {
-    background: #fff5f5;
+    background: var(--tm-surface-accent);
   }
 `;
 

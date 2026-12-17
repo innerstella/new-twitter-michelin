@@ -54,7 +54,7 @@ const SrcRow = styled.div`
   align-items: center;
   gap: 12px;
   padding: 12px 4px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--tm-border);
   font-family: 'SUIT', sans-serif;
   font-size: 14px;
 `;
@@ -68,6 +68,6 @@ const Rank = styled.span`
 
 const ViewCount = styled.span`
   font-size: 13px;
-  color: #888;
+  color: var(--tm-text-muted);
   white-space: nowrap;
 `;

@@ -5,6 +5,20 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
+    <!-- 다크모드(#54): 첫 화면 전에 <html> class를 정해 깜빡임을 막는다. 규칙은 src/lib/theme.ts와 같게 유지 -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved
+            ? saved === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var c = document.documentElement.classList;
+          c.toggle('dark', dark);
+          c.toggle('light', !dark);
+        } catch (e) {}
+      })();
+    </script>
     <!-- description과 title은 페이지마다 react-helmet-async(src/components/Seo.tsx)로 지정 -->
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />

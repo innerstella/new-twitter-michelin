@@ -78,7 +78,7 @@ const Wrapper = styled.div`
   width: 100%;
   min-height: 100dvh;
   padding: 0 25px 40px;
-  background-color: #fafafa;
+  background-color: var(--tm-bg);
   font-family: 'SUIT', sans-serif;
   box-sizing: border-box;
 `;
@@ -95,6 +95,6 @@ const SectionTitle = styled.h3`
 
 const Instruction = styled.p`
   font-size: 13px;
-  color: #888;
+  color: var(--tm-text-muted);
   margin-bottom: 16px;
 `;
