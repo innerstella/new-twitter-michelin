@@ -47,8 +47,16 @@ const PrivacyPage = () => {
             <br />
             - IP 주소, 브라우저 유형, 방문 일시, 서비스 이용 기록 (Google
             Analytics)
+            <br />- 검색창에 입력한 검색어, 이용한 기능(누른 해시태그·가게·배너
+            등) 기록 (Google Analytics)
             <br />- 쿠키(Cookie) 및 유사 기술을 통해 수집되는 광고 관련 정보
             (Google AdSense)
+          </Text>
+          <Spacer height="8px" />
+          <Text size="2" as="p">
+            검색어는 어떤 검색이 많은지 파악해 서비스를 개선하는 데에만
+            사용합니다. 검색창에는 이름, 연락처 등 개인을 알아볼 수 있는 정보를
+            입력하지 마세요.
           </Text>
         </Section>
 

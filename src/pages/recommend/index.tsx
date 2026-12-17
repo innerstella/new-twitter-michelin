@@ -6,6 +6,7 @@ import { MainContainer } from '../../styles/main';
 import Template from '../../templates';
 import Bar from '../group/components/Bar';
 import Seo from '../../components/Seo';
+import trackEvent from '../../util/track-event';
 
 const RecommendPage = () => {
   const navigate = useNavigate();
@@ -30,6 +31,7 @@ const RecommendPage = () => {
 
   // 그룹 페이지로 이동
   const clickGroup = (groupName: string) => {
+    trackEvent('click_recommend_hashtag', { group: groupName });
     navigate(`/group/${groupName}`, { state: { group: groupName } });
   };
 

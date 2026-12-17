@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import { Shop } from '../../../model/shop';
 import { useShopFilterStore } from '../../../store/shopFilterStore';
+import trackEvent from '../../../util/track-event';
 
 const DEFAULT_LAT = 37.5665;
 const DEFAULT_LNG = 126.978;
@@ -48,6 +49,7 @@ const ShopMap = ({ data }: { data: Shop[] }) => {
         title: shop.name,
       });
       kakao.maps.event.addListener(marker, 'click', () => {
+        trackEvent('click_shop', { shop_name: shop.name, source: 'map' });
         setSelectedShopRef.current(shop, 'map');
       });
       markersRef.current.push(marker);
