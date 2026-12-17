@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import Template from '../../../templates';
+import NotFoundPage from '../../not-found';
 import Bar from '../../group/components/Bar';
 import { db } from '../fbase';
 import { Recipe } from '../types';
@@ -11,9 +12,13 @@ import { Recipe } from '../types';
 const HotpotDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
+  // 불러오는 중에는 404를 띄우지 않도록, 문서가 없다고 확인된 경우만 따로 표시한다
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     if (!id) return;
+    setRecipe(null);
+    setNotFound(false);
 
     const fetchDetail = async () => {
       const ref = doc(db, 'source', id);
@@ -35,10 +40,14 @@ const HotpotDetailPage = () => {
           ingredient,
         });
         await updateDoc(ref, { view: increment(1) });
+      } else {
+        setNotFound(true);
       }
     };
     fetchDetail();
   }, [id]);
+
+  if (notFound) return <NotFoundPage />;
 
   return (
     <Template>
