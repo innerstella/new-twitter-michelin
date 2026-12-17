@@ -21,7 +21,7 @@ const AboutPage = () => {
             트위터 맛집 검색기
           </Text>
           <Spacer height="8px" />
-          <Text size="3" as="p" style={{ color: '#4A5568' }}>
+          <Text size="3" as="p" style={{ color: 'var(--tm-text-secondary)' }}>
             광고 없는 진짜 맛집을 트위터(X)에서 찾아드립니다.
           </Text>
         </Section>
@@ -51,7 +51,7 @@ const AboutPage = () => {
                 <Text size="2" weight="bold">
                   🔍 맛집 검색
                 </Text>
-                <Text size="2" style={{ color: '#4A5568' }}>
+                <Text size="2" style={{ color: 'var(--tm-text-secondary)' }}>
                   가게 이름, 지역, 음식 종류로 트위터에서 언급된 맛집을 검색할
                   수 있습니다.
                 </Text>
@@ -62,7 +62,7 @@ const AboutPage = () => {
                 <Text size="2" weight="bold">
                   👀 그룹별 보기
                 </Text>
-                <Text size="2" style={{ color: '#4A5568' }}>
+                <Text size="2" style={{ color: 'var(--tm-text-secondary)' }}>
                   음식 종류, 지역 등 다양한 카테고리별로 묶인 맛집 그룹을 탐색할
                   수 있습니다.
                 </Text>
@@ -73,7 +73,7 @@ const AboutPage = () => {
                 <Text size="2" weight="bold">
                   ✨ 추천 해시태그
                 </Text>
-                <Text size="2" style={{ color: '#4A5568' }}>
+                <Text size="2" style={{ color: 'var(--tm-text-secondary)' }}>
                   트위터에서 맛집 탐색에 유용한 해시태그를 랜덤으로
                   추천해드립니다.
                 </Text>
@@ -84,7 +84,7 @@ const AboutPage = () => {
                 <Text size="2" weight="bold">
                   🔔 소상공인 가게 찾기
                 </Text>
-                <Text size="2" style={{ color: '#4A5568' }}>
+                <Text size="2" style={{ color: 'var(--tm-text-secondary)' }}>
                   소상공인 가게를 지도에서 확인할 수 있습니다.
                 </Text>
               </Flex>
@@ -94,7 +94,7 @@ const AboutPage = () => {
                 <Text size="2" weight="bold">
                   🍲 훠궈 소스 백과사전
                 </Text>
-                <Text size="2" style={{ color: '#4A5568' }}>
+                <Text size="2" style={{ color: 'var(--tm-text-secondary)' }}>
                   하이디라오에서 즐길 수 있는 훠궈 소스의 특징과 키워드를 정리한
                   백과사전입니다.
                 </Text>
@@ -143,7 +143,7 @@ const AboutPage = () => {
 
         <Section>
           <Link to="/privacy">
-            <Text size="2" style={{ color: '#718096' }}>
+            <Text size="2" style={{ color: 'var(--tm-text-subtle)' }}>
               개인정보처리방침
             </Text>
           </Link>
@@ -161,7 +161,7 @@ const AboutContainer = styled.div`
   width: 100%;
   min-height: 100dvh;
   padding: 0 25px;
-  background-color: #fafafa;
+  background-color: var(--tm-bg);
   font-family: 'SUIT', sans-serif;
   box-sizing: border-box;
 `;

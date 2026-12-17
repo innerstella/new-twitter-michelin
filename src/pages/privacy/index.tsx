@@ -143,7 +143,7 @@ const PrivacyContainer = styled.div`
   width: 100%;
   min-height: 100dvh;
   padding: 0 25px;
-  background-color: #fafafa;
+  background-color: var(--tm-bg);
   font-family: 'SUIT', sans-serif;
   box-sizing: border-box;
 

@@ -6,7 +6,12 @@ const shimmer = keyframes`
 `;
 
 const SkeletonBase = styled.div`
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(
+    90deg,
+    var(--tm-skeleton) 25%,
+    var(--tm-skeleton-highlight) 50%,
+    var(--tm-skeleton) 75%
+  );
   background-size: 680px 100%;
   animation: ${shimmer} 1.2s infinite linear;
   border-radius: 4px;
@@ -16,8 +21,8 @@ const CardWrapper = styled.div`
   width: 340px;
   padding: 16px;
   border-radius: 8px;
-  border: 1px solid #e8e8e8;
-  background: #fff;
+  border: 1px solid var(--tm-border-strong);
+  background: var(--tm-surface);
   display: flex;
   flex-direction: column;
   gap: 10px;

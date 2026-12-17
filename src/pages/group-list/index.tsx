@@ -63,7 +63,7 @@ const GroupListPage = () => {
 export default GroupListPage;
 
 const SearchBox = styled.div`
-  border-bottom: 3px solid #4a5568;
+  border-bottom: 3px solid var(--tm-text-secondary);
   width: 100%;
   display: flex;
   padding-bottom: 5px;

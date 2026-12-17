@@ -10,7 +10,7 @@ export const Title = ({ children }: TitleProps) => {
 }
 
 const Text = styled.h1`
-  color: #000;
+  color: var(--tm-text);
   font-size: 28px;
   font-style: normal;
   font-weight: 800;

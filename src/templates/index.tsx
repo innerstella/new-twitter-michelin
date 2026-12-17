@@ -24,7 +24,7 @@ const Background = styled.div`
 
   @media (min-width: 400px) {
     width: 100vw;
-    background-color: gray;
+    background-color: var(--tm-outer);
   }
 `;
 const Content = styled.div`

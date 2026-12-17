@@ -21,7 +21,7 @@ export const ShopCard = ({ shop, isOffline }: ShopCardProps) => {
         width: '340px',
         overflow: 'hidden',
         cursor: 'pointer',
-        backgroundColor: isSelected ? 'var(--green-5)' : 'white',
+        backgroundColor: isSelected ? 'var(--green-5)' : 'var(--tm-surface)',
       }}
       onClick={() => {
         if (!isSelected)
@@ -82,7 +82,11 @@ export const ShopCard = ({ shop, isOffline }: ShopCardProps) => {
               <img
                 src={X_LOGO}
                 alt="x"
-                style={{ width: '16px', height: '16px', color: 'black' }}
+                style={{
+                  width: '16px',
+                  height: '16px',
+                  color: 'var(--tm-text)',
+                }}
               />
             </Link>
           </Flex>
