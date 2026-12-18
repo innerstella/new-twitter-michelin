@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import groupData from '../../data/group.json';
@@ -6,6 +6,7 @@ import Template from '../../templates';
 import Bar from '../group/components/Bar';
 import Seo from '../../components/Seo';
 import MyGroupsRow from '../../components/MyGroupsRow';
+import StickyTop from '../../components/StickyTop';
 import trackEvent from '../../util/track-event';
 
 type Group = { name: string; tag: string[]; alias?: string[] };
@@ -88,19 +89,6 @@ const GroupListPage = () => {
     return () => clearTimeout(timer);
   }, [query, search, filtered.length]);
 
-  // 검색창이 위에 붙었는지: 바로 위 1px 표시가 화면 밖으로 나가면 붙은 것
-  const sentinelRef = useRef<HTMLDivElement>(null);
-  const [stuck, setStuck] = useState(false);
-  useEffect(() => {
-    const el = sentinelRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setStuck(!entry.isIntersecting),
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   const jump = (key: string) =>
     document
       .getElementById(`section-${key}`)
@@ -114,8 +102,7 @@ const GroupListPage = () => {
       />
       <Container>
         <Bar title="👀 그룹별로 보기" />
-        <div ref={sentinelRef} className="sentinel" aria-hidden="true" />
-        <div className={stuck ? 'sticky stuck' : 'sticky'}>
+        <StickyTop>
           <SearchBox role="search">
             <input
               type="search"
@@ -145,7 +132,7 @@ const GroupListPage = () => {
               ))}
             </nav>
           )}
-        </div>
+        </StickyTop>
 
         {!query && (
           <div className="my-groups">
@@ -199,25 +186,6 @@ const Container = styled.div`
   font-family: 'SUIT', sans-serif;
 
   /* 페이지를 내려도 검색창과 머리글자 칩은 위에 붙어 있게 */
-  .sentinel {
-    height: 1px;
-    margin-bottom: -1px;
-  }
-  .sticky {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    /* 화면 끝까지 배경을 채워 아래 글자가 비치지 않게 */
-    margin: 0 -25px;
-    /* 위에 붙어도 화면 끝과 숨 쉴 틈을 둔다 (노치 기기는 안전 영역만큼) */
-    padding: max(14px, env(safe-area-inset-top)) 25px 12px;
-    background-color: var(--tm-bg);
-    transition: box-shadow 0.15s ease;
-  }
-  /* 위에 붙으면 아래에 옅은 구분선 */
-  .sticky.stuck {
-    box-shadow: 0 1px 0 var(--tm-border);
-  }
   .index {
     display: flex;
     gap: 6px;
