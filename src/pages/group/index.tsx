@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 import PlaceSearch from '../../components/PlaceSearch';
 import Seo from '../../components/Seo';
@@ -12,6 +12,11 @@ const GroupPage = () => {
   // 그룹 목록을 거치지 않고 주소로 바로 들어와도(크롤러 포함) 동작하도록 주소에서 이름을 읽는다
   const { name } = useParams<{ name: string }>();
   const group = groupData.find((elem) => elem.name === name)?.name;
+
+  // 예전 주소(이름 앞뒤 공백, 예: /group/%20몬스타엑스)는 고친 주소로 보낸다 (#65)
+  const trimmed = name?.trim();
+  if (!group && trimmed && groupData.some((elem) => elem.name === trimmed))
+    return <Navigate to={`/group/${trimmed}`} replace />;
 
   if (!group) return <NotFoundPage />;
 

@@ -121,7 +121,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://twitter-michelin.web.app/group/%20%EB%AA%AC%EC%8A%A4%ED%83%80%EC%97%91%EC%8A%A4/</loc>
+    <loc>https://twitter-michelin.web.app/group/%EB%AA%AC%EC%8A%A4%ED%83%80%EC%97%91%EC%8A%A4/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -226,11 +226,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://twitter-michelin.web.app/group/%EC%97%94%ED%94%8C%EB%9D%BC%EC%9E%89/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://twitter-michelin.web.app/group/%EC%98%A4%EC%86%8C%EC%8A%A4/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -307,11 +302,6 @@
   </url>
   <url>
     <loc>https://twitter-michelin.web.app/group/%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://twitter-michelin.web.app/group/%EC%98%A4%EC%86%8C%EC%8A%A4/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

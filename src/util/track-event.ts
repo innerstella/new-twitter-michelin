@@ -5,8 +5,10 @@
  * - 이벤트 이름은 GA 콘솔에서 주요 이벤트로 지정할 때 그대로 쓰이므로 바꾸지 않는다.
  */
 export type TrackEventName =
-  | 'search_x' // X(트위터) 검색으로 이동 (홈·그룹 페이지 검색)
-  | 'click_recommend_hashtag' // 추천 해시태그 카드 클릭
+  | 'search_x' // X(트위터) 검색으로 이동 (홈·그룹 검색, 해시태그 시트)
+  | 'click_recommend_hashtag' // 추천 해시태그 → 그룹 페이지 이동
+  | 'click_hashtag' // 해시태그 배지 클릭 (바텀시트 열림)
+  | 'copy_hashtag' // 바텀시트에서 태그 복사
   | 'view_hotpot_recipe' // 훠궈 소스 상세 조회
   | 'click_shop' // 소상공인 가게 카드·지도 마커 클릭
   | 'click_banner' // 홈 배너 클릭
