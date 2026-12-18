@@ -6,6 +6,10 @@ name: Deploy to Firebase Hosting on merge
   push:
     branches:
       - main
+  # 트렌딩 해시태그(#2)를 하루 한 번 새로 집계해 배포한다 (한국 시간 새벽 4시 17분)
+  schedule:
+    - cron: '17 19 * * *'
+  workflow_dispatch:
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
@@ -32,6 +36,9 @@ jobs:
           REACT_APP_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.REACT_APP_SUPABASE_PUBLISHABLE_KEY }}
           REACT_APP_KAKAO_MAP_REST_API_KEY: ${{ secrets.REACT_APP_KAKAO_MAP_REST_API_KEY }}
           REACT_APP_KAKAO_MAP_JS_API_KEY: ${{ secrets.REACT_APP_KAKAO_MAP_JS_API_KEY }}
+          # 트렌딩 해시태그 집계용 (scripts/trending.js). 없으면 저장소의 trending.json을 그대로 쓴다
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+          GA_SERVICE_ACCOUNT_JSON: ${{ secrets.GA_SERVICE_ACCOUNT_JSON }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
