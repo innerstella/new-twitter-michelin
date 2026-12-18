@@ -12,6 +12,7 @@ import Header from './components/Header';
 import Noti from './components/Noti';
 import PopupBanner from './components/PopupBanner';
 import Seo from '../../components/Seo';
+import MyGroupsRow from '../../components/MyGroupsRow';
 
 const HomePage = () => {
   const { version, changes } = LOG_DATA[0];
@@ -61,6 +62,9 @@ const HomePage = () => {
                 </Link>
               </Flex>
             </RadioCards.Root>
+          </Flex>
+          <Flex width="325px" mt="5" mx="auto">
+            <MyGroupsRow page="home" />
           </Flex>
           <Spacer height="35px" />
           <Coffee />

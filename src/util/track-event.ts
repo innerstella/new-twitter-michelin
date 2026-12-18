@@ -9,6 +9,8 @@ export type TrackEventName =
   | 'click_recommend_hashtag' // 추천 해시태그 → 그룹 페이지 이동
   | 'click_hashtag' // 해시태그 배지 클릭 (바텀시트 열림)
   | 'copy_hashtag' // 바텀시트에서 태그 복사
+  | 'search_group' // 그룹별로 보기 검색 (입력이 멈췄을 때 한 번)
+  | 'toggle_my_group' // 그룹 페이지 ☆ 내 그룹 추가·해제
   | 'view_hotpot_recipe' // 훠궈 소스 상세 조회
   | 'click_shop' // 소상공인 가게 카드·지도 마커 클릭
   | 'click_banner' // 홈 배너 클릭
