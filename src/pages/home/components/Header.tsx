@@ -16,7 +16,7 @@ const HEADER_LIST: Record<ServiceType, HeaderData> = {
   },
   hotpot: {
     logoSrc: '/assets/hotpot.png',
-    title: '하이디라오 소스 백과사전',
+    title: '훠궈 소스 백과사전',
   },
 } as const;
 
