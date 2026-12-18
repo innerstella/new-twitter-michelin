@@ -6,6 +6,7 @@ import groupData from '../../data/group.json';
 import Template from '../../templates';
 import NotFoundPage from '../not-found';
 import Bar from './components/Bar';
+import MyGroupButton from './components/MyGroupButton';
 import TagList from './components/TagList';
 
 const GroupPage = () => {
@@ -27,7 +28,7 @@ const GroupPage = () => {
         description={`${group} 관련해 트위터(X)에서 언급된 맛집을 해시태그로 찾아보세요.`}
       />
       <MainContainer>
-        <Bar title={`# ${group}`} />
+        <Bar title={`# ${group}`} right={<MyGroupButton group={group} />} />
         <PlaceSearch page="group" group={group} />
         <div className="margin25" />
         <TagList group={group} />
