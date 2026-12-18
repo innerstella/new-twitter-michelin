@@ -7,6 +7,7 @@ export default function makeTotalLink(keyword: string) {
     "https://twitter.com/search?q=" +
       //장소
       keyword +
+      " " +
       //해시태그
       "%23승연아_우즈야_여기야 OR " +
       "%23신동_넌이미먹었겠지 OR " +
