@@ -1,20 +1,24 @@
-import { Badge, CheckboxGroup } from '@radix-ui/themes';
+import { Badge, Card, Flex, IconButton, Text } from '@radix-ui/themes';
+import { useToast } from '@chakra-ui/react';
 import { doc, getDoc, increment, updateDoc } from 'firebase/firestore/lite';
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Link, useParams } from 'react-router-dom';
+import styled, { keyframes } from 'styled-components';
 import Template from '../../../templates';
 import NotFoundPage from '../../not-found';
 import Bar from '../../group/components/Bar';
 import { db } from '../fbase';
 import { Recipe } from '../types';
+import { parseIngredient, toRecipe, useRecipes } from '../lib/recipes';
 import trackEvent from '../../../util/track-event';
 
 const HotpotDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
-  // 불러오는 중에는 404를 띄우지 않도록, 문서가 없다고 확인된 경우만 따로 표시한다
+  // 없는 소스 id면 404 화면을 보여 준다. 불러오는 동안(recipe === null)과 구분하려고 따로 둔다.
   const [notFound, setNotFound] = useState(false);
+  const { recipes } = useRecipes();
+  const toast = useToast();
 
   useEffect(() => {
     if (!id) return;
@@ -26,20 +30,7 @@ const HotpotDetailPage = () => {
       const snap = await getDoc(ref);
       if (snap.exists()) {
         const data = snap.data();
-        const raw = data?.ingredients;
-        const ingredient: string[] = Array.isArray(raw)
-          ? raw
-          : typeof raw === 'string'
-            ? raw
-                .split(',')
-                .map((s: string) => s.trim())
-                .filter(Boolean)
-            : [];
-        setRecipe({
-          id: snap.id,
-          ...(data as Omit<Recipe, 'id' | 'ingredient'>),
-          ingredient,
-        });
+        setRecipe(toRecipe(snap.id, data));
         trackEvent('view_hotpot_recipe', {
           recipe_id: snap.id,
           recipe_name: data?.name ?? '',
@@ -54,30 +45,167 @@ const HotpotDetailPage = () => {
 
   if (notFound) return <NotFoundPage />;
 
+  const ingredients = (recipe?.ingredient ?? []).map(parseIngredient);
+  const maxRatio = Math.max(0, ...ingredients.map((i) => i.ratio ?? 0));
+  const hasRatio = maxRatio > 0;
+
+  // 같은 키워드의 다른 소스 (인기순 최대 4개)
+  const related = recipe
+    ? recipes
+        .filter((r) => r.keyword === recipe.keyword && r.id !== recipe.id)
+        .sort((a, b) => b.view - a.view)
+        .slice(0, 4)
+    : [];
+
+  const share = async () => {
+    if (!recipe) return;
+    const url = window.location.href;
+    const title = `${recipe.name} | 훠궈 소스 백과사전`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      toast({ title: '링크를 복사했어요', status: 'success', duration: 2000 });
+    } catch {
+      // 공유 창을 닫은 경우 등은 조용히 넘어간다
+    }
+  };
+
   return (
     <Template>
       <Wrapper>
-        <Bar title={recipe?.name} />
-        <Badge size="2" color="gray">
-          #{recipe?.keyword}
-        </Badge>
-        <Section>
-          <SectionTitle>🥢 RECIPE 🥢</SectionTitle>
-          <Instruction>재료를 클릭하면 체크할 수 있어요!</Instruction>
-          <CheckboxGroup.Root>
-            {recipe?.ingredient?.map((item, i) => (
-              <CheckboxGroup.Item key={i} value={item}>
-                {item}
-              </CheckboxGroup.Item>
-            ))}
-          </CheckboxGroup.Root>
-        </Section>
+        <Bar
+          title={recipe?.name}
+          right={
+            recipe && (
+              <IconButton
+                type="button"
+                variant="ghost"
+                color="gray"
+                aria-label="공유하기"
+                onClick={share}
+                style={{ cursor: 'pointer' }}
+              >
+                <ShareIcon />
+              </IconButton>
+            )
+          }
+        />
+        {!recipe ? (
+          <DetailSkeleton />
+        ) : (
+          <>
+            <Badge size="2">#{recipe.keyword}</Badge>
+            <Section>
+              <SectionTitle>🥢 RECIPE 🥢</SectionTitle>
+              {hasRatio && (
+                <Instruction>
+                  숫자는 재료끼리의 비율이에요. 막대가 길수록 많이 넣어요.
+                </Instruction>
+              )}
+              <IngredientList>
+                {ingredients.map((item, i) => (
+                  <IngredientRow key={i} $hasRatio={hasRatio}>
+                    <IngredientName>{item.name}</IngredientName>
+                    {/* 숫자만 있는 양만 막대로 그린다. 단위가 있는 양(1숟가락 등)은 비교할 수 없어서 칸만 비워 둔다 */}
+                    {hasRatio && (
+                      <div aria-hidden>
+                        {item.ratio !== null && (
+                          <BarTrack>
+                            <BarFill
+                              style={{
+                                width: `${(item.ratio / maxRatio) * 100}%`,
+                              }}
+                            />
+                          </BarTrack>
+                        )}
+                      </div>
+                    )}
+                    <Amount>{item.amount}</Amount>
+                  </IngredientRow>
+                ))}
+              </IngredientList>
+            </Section>
+            {related.length > 0 && (
+              <Section>
+                <SectionTitle>#{recipe.keyword} 다른 소스</SectionTitle>
+                <RelatedGrid>
+                  {related.map((r) => (
+                    <RelatedLink key={r.id} to={`/hotpot/detail/${r.id}`}>
+                      <Card size="1" style={{ height: '100%' }}>
+                        <Flex direction="column" gap="1">
+                          <Text size="2" weight="bold">
+                            {r.name}
+                          </Text>
+                          <Text
+                            size="1"
+                            style={{ color: 'var(--tm-text-muted)' }}
+                          >
+                            👀 {r.view.toLocaleString()}
+                          </Text>
+                        </Flex>
+                      </Card>
+                    </RelatedLink>
+                  ))}
+                </RelatedGrid>
+              </Section>
+            )}
+          </>
+        )}
       </Wrapper>
     </Template>
   );
 };
 
 export default HotpotDetailPage;
+
+const ShareIcon = () => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7" />
+    <path d="M16 6l-4-4-4 4" />
+    <path d="M12 2v13" />
+  </svg>
+);
+
+const DetailSkeleton = () => (
+  <div aria-label="불러오는 중">
+    <SkeletonBlock style={{ width: '60px', height: '24px' }} />
+    <Section>
+      <SkeletonBlock style={{ width: '120px', height: '20px' }} />
+      {Array.from({ length: 6 }).map((_, i) => (
+        <SkeletonBlock key={i} style={{ height: '18px', marginTop: '14px' }} />
+      ))}
+    </Section>
+  </div>
+);
+
+const shimmer = keyframes`
+  0% { background-position: -340px 0; }
+  100% { background-position: 340px 0; }
+`;
+
+const SkeletonBlock = styled.div`
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--tm-skeleton) 25%,
+    var(--tm-skeleton-highlight) 50%,
+    var(--tm-skeleton) 75%
+  );
+  background-size: 680px 100%;
+  animation: ${shimmer} 1.2s infinite linear;
+`;
 
 const Wrapper = styled.div`
   width: 100%;
@@ -101,5 +229,59 @@ const SectionTitle = styled.h3`
 const Instruction = styled.p`
   font-size: 13px;
   color: var(--tm-text-muted);
-  margin-bottom: 16px;
+  margin-bottom: 8px;
+`;
+
+const IngredientList = styled.ul`
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`;
+
+const IngredientRow = styled.li<{ $hasRatio: boolean }>`
+  display: grid;
+  grid-template-columns: ${({ $hasRatio }) =>
+    $hasRatio ? 'minmax(0, 1fr) 34% 64px' : 'minmax(0, 1fr) auto'};
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--tm-border);
+  font-size: 14px;
+`;
+
+const IngredientName = styled.span`
+  word-break: keep-all;
+`;
+
+const BarTrack = styled.div`
+  height: 8px;
+  border-radius: 4px;
+  background: var(--tm-border);
+  overflow: hidden;
+`;
+
+const BarFill = styled.div`
+  height: 100%;
+  border-radius: 4px;
+  background: #e5534b;
+`;
+
+const Amount = styled.span`
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tm-text-secondary);
+  word-break: keep-all;
+`;
+
+const RelatedGrid = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+`;
+
+const RelatedLink = styled(Link)`
+  color: inherit;
+  text-decoration: none;
 `;

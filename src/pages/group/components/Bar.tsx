@@ -1,12 +1,15 @@
 import { Flex, Text } from '@radix-ui/themes';
+import { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { styled } from 'styled-components';
 
 interface Props {
   title?: string;
+  /** 제목 오른쪽에 둘 버튼 (예: 공유). 없으면 제목이 가운데 오도록 빈 칸 */
+  right?: ReactNode;
 }
 
-const Bar = ({ title }: Props) => {
+const Bar = ({ title, right }: Props) => {
   const navigate = useNavigate();
 
   return (
@@ -39,7 +42,7 @@ const Bar = ({ title }: Props) => {
           <Text size="5" weight="bold">
             {title}
           </Text>
-          <div style={{ width: '26px' }} />
+          {right ?? <div style={{ width: '26px' }} />}
         </>
       )}
     </Flex>

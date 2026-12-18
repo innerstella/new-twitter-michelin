@@ -1,43 +1,21 @@
-import { collection, getDocs } from "firebase/firestore/lite";
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import styled from "styled-components";
-import { db } from "../fbase";
-import { Recipe } from "../types";
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
+import { searchRecipes } from '../lib/recipes';
+import { Recipe } from '../types';
 
-const SearchBar = () => {
-  const [query, setQuery] = useState("");
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [results, setResults] = useState<Recipe[]>([]);
+interface Props {
+  recipes: Recipe[];
+}
+
+/** 소스 이름이나 재료로 검색 (예: "마늘") */
+const SearchBar = ({ recipes }: Props) => {
+  const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const fetchRecipes = async () => {
-      const snapshot = await getDocs(collection(db, "source"));
-      const list: Recipe[] = snapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...(doc.data() as Omit<Recipe, "id">),
-      }));
-      setRecipes(list);
-    };
-    fetchRecipes();
-  }, []);
-
-  useEffect(() => {
-    if (!query.trim()) {
-      setResults([]);
-      setOpen(false);
-      return;
-    }
-    const q = query.replace(/\s/g, "").toLowerCase();
-    const filtered = recipes.filter((r) =>
-      r.name.replace(/\s/g, "").toLowerCase().includes(q)
-    );
-    setResults(filtered);
-    setOpen(true);
-  }, [query, recipes]);
+  const results = searchRecipes(recipes, query);
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
@@ -45,32 +23,55 @@ const SearchBar = () => {
         setOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
   }, []);
+
+  // 이름이 아니라 재료로 찾은 경우, 어떤 재료가 맞았는지 보여 준다
+  const matchedIngredient = (recipe: Recipe) => {
+    const q = query.replace(/\s/g, '').toLowerCase();
+    if (recipe.name.replace(/\s/g, '').toLowerCase().includes(q)) return null;
+    return recipe.ingredient.find((i) =>
+      i.replace(/\s/g, '').toLowerCase().includes(q)
+    );
+  };
 
   return (
     <Wrapper ref={ref}>
       <Input
-        placeholder="🔍  소스 이름 검색하기"
+        type="search"
+        aria-label="소스 이름이나 재료로 검색"
+        placeholder="🔍  소스 이름이나 재료로 검색 (예: 마늘)"
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setOpen(true);
+        }}
+        onFocus={() => setOpen(true)}
       />
-      {open && results.length > 0 && (
+      {open && query.trim() && (
         <Dropdown>
-          {results.map((r) => (
-            <DropdownItem
-              key={r.id}
-              onClick={() => {
-                setOpen(false);
-                setQuery("");
-                navigate(`/hotpot/detail/${r.id}`);
-              }}
-            >
-              {r.name}
-              <KeywordTag> #{r.keyword}</KeywordTag>
-            </DropdownItem>
-          ))}
+          {results.length === 0 ? (
+            <Empty>'{query.trim()}'에 맞는 소스가 없어요</Empty>
+          ) : (
+            results.map((r) => {
+              const ingredient = matchedIngredient(r);
+              return (
+                <DropdownItem
+                  key={r.id}
+                  onClick={() => {
+                    setOpen(false);
+                    setQuery('');
+                    navigate(`/hotpot/detail/${r.id}`);
+                  }}
+                >
+                  {r.name}
+                  <KeywordTag> #{r.keyword}</KeywordTag>
+                  {ingredient && <Matched>{ingredient}</Matched>}
+                </DropdownItem>
+              );
+            })
+          )}
         </Dropdown>
       )}
     </Wrapper>
@@ -91,7 +92,7 @@ const Input = styled.input`
   box-sizing: border-box;
   border: 1px solid var(--tm-input-border);
   border-radius: 12px;
-  font-family: "SUIT", sans-serif;
+  font-family: 'SUIT', sans-serif;
   font-size: 14px;
   outline: none;
   background: var(--tm-surface);
@@ -120,7 +121,7 @@ const Dropdown = styled.ul`
 
 const DropdownItem = styled.li`
   padding: 10px 16px;
-  font-family: "SUIT", sans-serif;
+  font-family: 'SUIT', sans-serif;
   font-size: 14px;
   cursor: pointer;
 
@@ -132,4 +133,18 @@ const DropdownItem = styled.li`
 const KeywordTag = styled.span`
   color: #ae2f1e;
   font-size: 12px;
+`;
+
+const Matched = styled.span`
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--tm-text-muted);
+`;
+
+const Empty = styled.li`
+  padding: 12px 16px;
+  font-family: 'SUIT', sans-serif;
+  font-size: 14px;
+  color: var(--tm-text-muted);
 `;
