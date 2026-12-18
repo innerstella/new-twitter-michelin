@@ -27,6 +27,13 @@ const ShopListSheet = ({ shops, isLoading }: Props) => {
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [collapsedY, setCollapsedY] = useState(getCollapsedY);
   const [sheetY, setSheetY] = useState(() => getCollapsedY());
+  // body로 포털하는 시트는 React가 이어받지(hydrate) 못한다.
+  // 프리렌더링 HTML에 시트가 저장되면 브라우저가 새로 그린 시트와 두 개가 겹치므로,
+  // 브라우저에서 마운트된 뒤에만 그린다.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    if (navigator.userAgent !== 'ReactSnap') setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -55,6 +62,8 @@ const ShopListSheet = ({ shops, isLoading }: Props) => {
       setSheetY(collapsedY);
     }
   }, [selectedShop, selectedShopSource, collapsedY]);
+
+  if (!mounted) return null;
 
   return ReactDOM.createPortal(
     <Theme accentColor="green">
