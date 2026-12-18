@@ -8,6 +8,7 @@ import PopularCards from './components/PopularCards';
 import RecipeList from './components/RecipeList';
 import SearchBar from './components/SearchBar';
 import Seo from '../../components/Seo';
+import StickyTop from '../../components/StickyTop';
 import { useRecipes } from './lib/recipes';
 import { Keyword } from './types';
 
@@ -27,10 +28,13 @@ const HotpotPage = () => {
       />
       <HotpotPageWrapper>
         <Bar title="🍲 훠궈 소스 백과사전" />
-        <SearchBar recipes={recipes} />
-        <Spacer height="16px" />
-        <KeywordChips selected={keyword} onSelect={setKeyword} />
-        <Spacer height="20px" />
+        {/* 스크롤해도 검색창과 맛 키워드 필터는 위에 붙어 있게 */}
+        <StickyTop>
+          <SearchBar recipes={recipes} />
+          <Spacer height="16px" />
+          <KeywordChips selected={keyword} onSelect={setKeyword} />
+        </StickyTop>
+        <Spacer height="8px" />
         <PopularCards recipes={filtered} />
         <Spacer height="24px" />
         <RecipeList recipes={filtered} isLoading={isLoading} />
