@@ -36,9 +36,9 @@ jobs:
           REACT_APP_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.REACT_APP_SUPABASE_PUBLISHABLE_KEY }}
           REACT_APP_KAKAO_MAP_REST_API_KEY: ${{ secrets.REACT_APP_KAKAO_MAP_REST_API_KEY }}
           REACT_APP_KAKAO_MAP_JS_API_KEY: ${{ secrets.REACT_APP_KAKAO_MAP_JS_API_KEY }}
-          # 트렌딩 해시태그 집계용 (scripts/trending.js). 없으면 저장소의 trending.json을 그대로 쓴다
+          # 트렌딩 해시태그 집계용 (scripts/trending.js). 배포용 서비스 계정이 GA 속성 뷰어 권한을 가짐. 키가 없으면 저장소의 trending.json을 그대로 쓴다
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
-          GA_SERVICE_ACCOUNT_JSON: ${{ secrets.GA_SERVICE_ACCOUNT_JSON }}
+          GA_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TWITTER_MICHELIN }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
