@@ -8,6 +8,7 @@ import Bar from '../group/components/Bar';
 import Seo from '../../components/Seo';
 import HashtagSheet, { SelectedHashtag } from '../../components/HashtagSheet';
 import trackEvent from '../../util/track-event';
+import TrendingTags from './components/TrendingTags';
 
 type Group = { name: string; tag: string[] };
 
@@ -52,6 +53,17 @@ const RecommendPage = () => {
       />
       <Container>
         <Bar title="✨ 추천 해시태그 보기" />
+        <TrendingTags
+          onSelect={({ group, hashtag }, rank) => {
+            trackEvent('click_hashtag', {
+              group,
+              hashtag,
+              page: 'trending',
+              rank,
+            });
+            setSelected({ group, tag: hashtag });
+          }}
+        />
         <Flex align="center" justify="between" mb="3">
           <Text size="2" color="gray">
             태그를 누르면 복사하거나 X에서 찾을 수 있어요
