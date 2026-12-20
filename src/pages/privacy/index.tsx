@@ -105,6 +105,18 @@ const PrivacyPage = () => {
               https://policies.google.com/privacy
             </a>
           </Text>
+          <Spacer height="8px" />
+          <Text size="2" as="p">
+            <strong>X Corp. (X 게시물 임베드)</strong>
+            <br />
+            - 그룹 페이지에서 X(트위터) 게시물을 보여 줄 때, X의 서버에서
+            게시물을 불러오며 X가 쿠키 등을 사용할 수 있습니다. 본 서비스는
+            맞춤화·추적을 끄는 옵션(Do Not Track)을 켜서 불러옵니다.
+            <br />- X 개인정보 처리방침:{' '}
+            <a href="https://x.com/privacy" target="_blank" rel="noreferrer">
+              https://x.com/privacy
+            </a>
+          </Text>
         </Section>
 
         <Section>
