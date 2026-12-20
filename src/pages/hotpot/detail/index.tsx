@@ -12,6 +12,7 @@ import Bar from '../../group/components/Bar';
 import { db } from '../fbase';
 import { Recipe } from '../types';
 import { parseIngredient, toRecipe, useRecipes } from '../lib/recipes';
+import { shouldCountView } from '../lib/view-count';
 import trackEvent from '../../../util/track-event';
 
 const isSnapshot = () => navigator.userAgent === 'ReactSnap';
@@ -56,7 +57,10 @@ const HotpotDetailPage = () => {
           recipe_id: snap.id,
           recipe_name: data?.name ?? '',
         });
-        await updateDoc(ref, { view: increment(1) });
+        // 같은 기기는 하루 한 번, 봇은 건너뜀 (#84)
+        if (shouldCountView(snap.id)) {
+          await updateDoc(ref, { view: increment(1) });
+        }
       } else {
         setNotFound(true);
       }
