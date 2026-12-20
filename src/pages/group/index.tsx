@@ -1,6 +1,7 @@
 import { Navigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 import PlaceSearch from '../../components/PlaceSearch';
+import { TAG_LIST_ID } from '../../components/SearchFallback';
 import Seo from '../../components/Seo';
 import groupData from '../../data/group.json';
 import Template from '../../templates';
@@ -42,7 +43,9 @@ const GroupPage = () => {
         <GroupIntro group={group} />
         <PlaceSearch page="group" group={group} />
         <div className="margin25" />
-        <TagList group={group} />
+        <div id={TAG_LIST_ID}>
+          <TagList group={group} />
+        </div>
         <GroupLinks group={group} />
       </MainContainer>
     </Template>

@@ -4,6 +4,7 @@ import { styled } from 'styled-components';
 import makeGroupLink from '../util/make-group-link';
 import makeTotalLink from '../util/make-total-link';
 import trackEvent from '../util/track-event';
+import SearchFallback from './SearchFallback';
 import { Title } from './Title';
 
 type Props = {
@@ -13,6 +14,8 @@ type Props = {
 
 const PlaceSearch = ({ page, group }: Props) => {
   const [keyword, setKeyword] = useState('');
+  // X 검색을 한 번이라도 열었는지. 열었으면 대체 동선을 보여 준다 (#59)
+  const [searched, setSearched] = useState(false);
 
   const toast = useToast();
 
@@ -30,6 +33,7 @@ const PlaceSearch = ({ page, group }: Props) => {
       if (page === 'home') {
         trackEvent('search_x', { search_term: keyword, search_scope: 'all' });
         makeTotalLink(keyword);
+        setSearched(true);
       }
       if (page === 'group' && group) {
         trackEvent('search_x', {
@@ -38,6 +42,7 @@ const PlaceSearch = ({ page, group }: Props) => {
           group,
         });
         makeGroupLink({ group: group, keyword: keyword });
+        setSearched(true);
       }
     }
   };
@@ -59,9 +64,13 @@ const PlaceSearch = ({ page, group }: Props) => {
       <div className="info-container">
         <span className="material-symbols-outlined info-text">info</span>
         <span className="info-text">
-          &nbsp;검색 버튼을 누르면 트위터로 이동합니다!
+          검색 버튼을 누르면 X(트위터)로 이동해요.
+          <br />
+          X에 로그인해야 검색 결과가 보여요.
         </span>
       </div>
+
+      {searched && <SearchFallback page={page} group={group} />}
     </SearchContainer>
   );
 };
@@ -101,10 +110,15 @@ const SearchContainer = styled.div`
   .info-container {
     margin-top: 8px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+    gap: 4px;
     .info-text {
       color: var(--tm-text-secondary);
       font-size: 14px;
+      line-height: 1.4;
+    }
+    .material-symbols-outlined {
+      font-size: 18px;
     }
   }
 `;
