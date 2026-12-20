@@ -20,6 +20,7 @@ const LogPage = () => {
   return (
     <Template>
       <Seo
+        ads
         title="업데이트 로그"
         description="트위터 맛집 검색기의 기능 추가와 변경 내역입니다."
       />

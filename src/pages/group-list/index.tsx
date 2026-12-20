@@ -97,6 +97,7 @@ const GroupListPage = () => {
   return (
     <Template>
       <Seo
+        ads
         title="그룹별로 보기"
         description="아이돌 그룹과 팬덤별로 트위터(X)에서 언급된 맛집을 모아 볼 수 있습니다."
       />

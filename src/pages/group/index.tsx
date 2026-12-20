@@ -24,6 +24,7 @@ const GroupPage = () => {
   return (
     <Template>
       <Seo
+        ads
         title={`${group} 맛집`}
         description={`${group} 관련해 트위터(X)에서 언급된 맛집을 해시태그로 찾아보세요.`}
       />
