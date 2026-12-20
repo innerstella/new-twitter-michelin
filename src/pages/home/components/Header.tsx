@@ -53,9 +53,19 @@ const LogoContainer = styled.div`
   justify-content: space-between;
   padding-top: 20px;
 
+  gap: 8px;
+
   .left {
     display: flex;
     align-items: center;
+    min-width: 0;
+    white-space: nowrap;
+    /* 좁은 화면(320px)에서 커피 버튼과 한 줄에 들어가게 제목을 줄인다 */
+    @media (max-width: 359px) {
+      .rt-Text {
+        font-size: 17px;
+      }
+    }
     img {
       width: 20px;
       height: 20px;

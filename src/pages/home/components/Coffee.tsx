@@ -22,6 +22,7 @@ export default Coffee;
 
 const Container = styled.div<{ $width: number }>`
   display: flex;
+  flex-shrink: 0;
   justify-content: center;
   align-items: center;
 
