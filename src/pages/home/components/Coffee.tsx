@@ -1,9 +1,10 @@
 import { styled } from 'styled-components';
 import trackEvent from '../../../util/track-event';
 
-const Coffee = () => {
+/** 커피 후원 버튼. 홈 헤더 오른쪽에 둔다 */
+const Coffee = ({ width = 150 }: { width?: number }) => {
   return (
-    <Container>
+    <Container $width={width}>
       <a
         href="https://www.buymeacoffee.com/innerstella"
         onClick={() => trackEvent('click_coffee')}
@@ -19,12 +20,16 @@ const Coffee = () => {
 
 export default Coffee;
 
-const Container = styled.div`
+const Container = styled.div<{ $width: number }>`
   display: flex;
+  flex-shrink: 0;
   justify-content: center;
   align-items: center;
 
+  a {
+    display: flex;
+  }
   img {
-    width: 150px;
+    width: ${({ $width }) => $width}px;
   }
 `;
