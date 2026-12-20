@@ -13,6 +13,7 @@ export type TrackEventName =
   | 'search_group' // 그룹별로 보기 검색 (입력이 멈췄을 때 한 번)
   | 'toggle_my_group' // 그룹 페이지 ☆ 내 그룹 추가·해제
   | 'view_hotpot_recipe' // 훠궈 소스 상세 조회
+  | 'click_home_hotpot' // 홈 인기 훠궈 소스 TOP 3 클릭 (#91)
   | 'click_shop' // 소상공인 가게 카드·지도 마커 클릭
   | 'click_banner' // 홈 배너 클릭
   | 'click_coffee' // 커피 후원 버튼 클릭

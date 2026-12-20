@@ -2,7 +2,8 @@
 //
 // 상세 페이지(/hotpot/detail/:id)를 프리렌더링하고 sitemap에 넣으려면 빌드 때 소스 id 목록이 필요하다 (#49).
 // 앱과 같은 공개 읽기(Firestore REST + 웹 API 키)를 쓰고, 조회수는 바뀌지 않는다.
-// 키가 없거나 받아 오지 못하면 저장소의 hotpot.json을 그대로 쓰고 빌드는 계속한다.
+// 홈의 인기 소스 TOP 3(src/data/hotpot-top.json)도 같이 만든다 (#91). 조회수는 빌드 시점 값이다.
+// 키가 없거나 받아 오지 못하면 저장소의 파일을 그대로 쓰고 빌드는 계속한다.
 const fs = require('fs');
 const path = require('path');
 
@@ -14,6 +15,8 @@ try {
 }
 
 const OUT = path.join(__dirname, '..', 'src', 'data', 'hotpot.json');
+const TOP_OUT = path.join(__dirname, '..', 'src', 'data', 'hotpot-top.json');
+const TOP_COUNT = 3;
 const projectId = process.env.REACT_APP_HOTPOT_FIREBASE_PROJECT_ID;
 const apiKey = process.env.REACT_APP_HOTPOT_FIREBASE_API_KEY;
 
@@ -34,6 +37,7 @@ const toRecipe = (doc) => {
     name: str(f.name),
     keyword: str(f.keyword),
     ingredient,
+    view: Number(f.view?.integerValue ?? f.view?.doubleValue ?? 0),
   };
 };
 
@@ -63,13 +67,24 @@ const main = async () => {
     );
     return;
   }
-  const recipes = (await fetchAll())
-    .map(toRecipe)
-    .filter((r) => r.name)
-    .sort((a, b) => a.id.localeCompare(b.id));
+  const recipes = (await fetchAll()).map(toRecipe).filter((r) => r.name);
   if (recipes.length === 0) throw new Error('소스가 0개');
-  fs.writeFileSync(OUT, `${JSON.stringify(recipes, null, 2)}\n`);
-  console.log(`hotpot: 소스 ${recipes.length}개 저장`);
+
+  // 상세 프리렌더용 목록에는 조회수를 넣지 않는다 (빌드마다 파일이 바뀌지 않게)
+  const list = recipes
+    .map(({ view, ...rest }) => rest)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  fs.writeFileSync(OUT, `${JSON.stringify(list, null, 2)}\n`);
+  console.log(`hotpot: 소스 ${list.length}개 저장`);
+
+  const top = [...recipes]
+    .sort((a, b) => b.view - a.view || a.name.localeCompare(b.name, 'ko'))
+    .slice(0, TOP_COUNT)
+    .map(({ id, name, keyword, view }) => ({ id, name, keyword, view }));
+  fs.writeFileSync(TOP_OUT, `${JSON.stringify(top, null, 2)}\n`);
+  console.log(
+    `hotpot: 인기 TOP ${top.length} 저장 (${top.map((r) => r.name).join(', ')})`
+  );
 };
 
 main().catch((error) => {

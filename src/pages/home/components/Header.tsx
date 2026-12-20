@@ -1,8 +1,9 @@
 import { Text } from '@radix-ui/themes';
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { styled } from 'styled-components';
 import { SERVICE_TYPE, ServiceType } from '../../../types/service';
+import Coffee from './Coffee';
 
 interface HeaderData {
   logoSrc: string;
@@ -38,11 +39,8 @@ const Header = () => {
           &nbsp; {HEADER_LIST[service].title}
         </Text>
       </div>
-      {service === SERVICE_TYPE.MICHELIN && (
-        <Link to="/log">
-          <img src="/assets/icon/question.svg" alt="정보" />
-        </Link>
-      )}
+      {/* 사이트 정보(/log)는 푸터에서 들어간다 */}
+      {service === SERVICE_TYPE.MICHELIN && <Coffee width={110} />}
     </LogoContainer>
   );
 };
