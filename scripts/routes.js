@@ -1,6 +1,8 @@
 // 프리렌더링(react-snap)과 sitemap.xml이 함께 쓰는 경로 목록.
 // 페이지를 추가하면 여기에 넣는다.
 const groupData = require('../src/data/group.json');
+// 빌드 전에 scripts/hotpot.js가 Firestore에서 새로 받아 온다 (#49)
+const hotpotData = require('../src/data/hotpot.json');
 
 const SITE_URL = 'https://twitter-michelin.web.app';
 
@@ -23,7 +25,14 @@ const GROUP_PAGES = groupData.map((group) => ({
   priority: '0.5',
 }));
 
-const PAGES = [...STATIC_PAGES, ...GROUP_PAGES];
+/** 훠궈 소스 상세: src/data/hotpot.json에서 만든다 (#49). 목록에 없는 새 소스는 firebase.json 재작성으로 빈 셸이 나간다 */
+const HOTPOT_PAGES = hotpotData.map((recipe) => ({
+  path: `/hotpot/detail/${recipe.id}`,
+  changefreq: 'monthly',
+  priority: '0.6',
+}));
+
+const PAGES = [...STATIC_PAGES, ...GROUP_PAGES, ...HOTPOT_PAGES];
 
 /** react-snap include. /404.html은 없는 주소용 페이지로, sitemap에는 넣지 않는다. */
 const SNAP_ROUTES = [...PAGES.map((page) => page.path), '/404.html'];
