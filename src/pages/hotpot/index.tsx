@@ -23,6 +23,8 @@ const HotpotPage = () => {
   return (
     <Template>
       <Seo
+        // 소스를 불러온 뒤에만 광고를 싣는다 (불러오는 중·실패 화면 제외)
+        ads={!isLoading && recipes.length > 0}
         title="훠궈 소스 백과사전"
         description="훠궈 소스 조합 레시피를 모아 둔 백과사전입니다. 맛 키워드와 인기순으로 소스를 찾고, 이름이나 재료로 검색해 보세요."
       />

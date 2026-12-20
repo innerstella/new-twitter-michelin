@@ -9,6 +9,7 @@ const PrivacyPage = () => {
   return (
     <Template>
       <Seo
+        ads
         title="개인정보처리방침"
         description="트위터 맛집 검색기의 개인정보처리방침입니다. 수집하는 정보, 쿠키와 광고(Google AdSense) 사용에 대해 안내합니다."
       />

@@ -19,7 +19,10 @@ const HomePage = () => {
 
   return (
     <Template>
-      <Seo description="트위터(X)에서 실제로 언급된 맛집을 검색해 보세요. 그룹별 맛집, 추천 해시태그, 소상공인 가게 찾기, 훠궈 소스 백과사전을 제공합니다." />
+      <Seo
+        ads
+        description="트위터(X)에서 실제로 언급된 맛집을 검색해 보세요. 그룹별 맛집, 추천 해시태그, 소상공인 가게 찾기, 훠궈 소스 백과사전을 제공합니다."
+      />
       <PopupBanner />
       <MainContainer>
         <div>

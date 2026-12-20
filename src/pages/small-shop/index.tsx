@@ -31,6 +31,8 @@ const SmallShopPage = () => {
   return (
     <Template>
       <Seo
+        // 가게를 불러온 뒤에만 광고를 싣는다 (불러오는 중·실패·빈 결과 제외)
+        ads={!isLoading && shops.length > 0}
         title="소상공인 가게 찾기"
         description="트위터(X)에서 소개된 소상공인 가게를 지도와 목록으로 찾아볼 수 있습니다."
       />

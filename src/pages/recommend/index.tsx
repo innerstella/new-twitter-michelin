@@ -47,6 +47,7 @@ const RecommendPage = () => {
   return (
     <Template>
       <Seo
+        ads
         title="추천 해시태그"
         description="트위터 맛집 검색에 쓰기 좋은 추천 해시태그 모음입니다. 해시태그를 눌러 복사하거나 트위터(X)의 맛집 후기를 바로 찾아보세요."
       />
