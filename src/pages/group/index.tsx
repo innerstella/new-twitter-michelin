@@ -6,6 +6,12 @@ import groupData from '../../data/group.json';
 import Template from '../../templates';
 import NotFoundPage from '../not-found';
 import Bar from './components/Bar';
+import {
+  findGroup,
+  GroupIntro,
+  GroupLinks,
+  MIN_TAGS_FOR_ADS,
+} from './components/GroupIntro';
 import MyGroupButton from './components/MyGroupButton';
 import TagList from './components/TagList';
 
@@ -21,18 +27,23 @@ const GroupPage = () => {
 
   if (!group) return <NotFoundPage />;
 
+  const tagCount = findGroup(group)?.tag.length ?? 0;
+
   return (
     <Template>
       <Seo
-        ads
+        // 해시태그가 적은 얇은 페이지는 광고를 싣지 않는다 (#79)
+        ads={tagCount >= MIN_TAGS_FOR_ADS}
         title={`${group} 맛집`}
-        description={`${group} 관련해 트위터(X)에서 언급된 맛집을 해시태그로 찾아보세요.`}
+        description={`${group} 맛집 해시태그 ${tagCount}개. 해시태그로 트위터(X)에서 언급된 맛집을 찾아보세요.`}
       />
       <MainContainer>
         <Bar title={`# ${group}`} right={<MyGroupButton group={group} />} />
+        <GroupIntro group={group} />
         <PlaceSearch page="group" group={group} />
         <div className="margin25" />
         <TagList group={group} />
+        <GroupLinks group={group} />
       </MainContainer>
     </Template>
   );
@@ -42,7 +53,8 @@ export default GroupPage;
 
 const MainContainer = styled.div`
   width: 100%;
-  height: 100dvh;
+  /* 소개·관련 링크가 붙어 내용이 화면보다 길 수 있어 최소 높이로 둔다 (#79) */
+  min-height: 100dvh;
   padding: 0 25px;
   background-color: var(--tm-bg);
   font-family: 'SUIT', sans-serif;

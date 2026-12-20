@@ -8,45 +8,15 @@ import Seo from '../../components/Seo';
 import MyGroupsRow from '../../components/MyGroupsRow';
 import StickyTop from '../../components/StickyTop';
 import trackEvent from '../../util/track-event';
+import { compareGroupName, groupIndexOf } from '../../util/group-index';
 
 type Group = { name: string; tag: string[]; alias?: string[] };
-
-const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
-/** 된소리는 예사소리 칸에 넣는다 (ㄲ → ㄱ) */
-const PLAIN: Record<string, string> = {
-  ㄲ: 'ㄱ',
-  ㄸ: 'ㄷ',
-  ㅃ: 'ㅂ',
-  ㅆ: 'ㅅ',
-  ㅉ: 'ㅈ',
-};
-
-const isHangul = (ch: string) => ch >= '가' && ch <= '힣';
-
-/** 목록을 나눌 머리글자: 한글은 초성, 영문은 대문자, 나머지는 # */
-const indexOf = (name: string) => {
-  const ch = name.trim()[0] ?? '';
-  if (isHangul(ch)) {
-    const cho = CHO[Math.floor((ch.charCodeAt(0) - 0xac00) / 588)];
-    return PLAIN[cho] ?? cho;
-  }
-  const upper = ch.toUpperCase();
-  return upper >= 'A' && upper <= 'Z' ? upper : '#';
-};
-
-/** 가나다순, 한글 이름 다음에 영문 이름 */
-const compareName = (a: string, b: string) => {
-  const ha = isHangul(a[0]);
-  const hb = isHangul(b[0]);
-  if (ha !== hb) return ha ? -1 : 1;
-  return a.localeCompare(b, 'ko', { sensitivity: 'base' });
-};
 
 /** 검색용: 대소문자·띄어쓰기 무시 */
 const normalize = (text: string) => text.toLowerCase().replace(/\s+/g, '');
 
 const GROUPS: Group[] = [...groupData].sort((a, b) =>
-  compareName(a.name, b.name)
+  compareGroupName(a.name, b.name)
 );
 
 const GroupListPage = () => {
@@ -69,7 +39,7 @@ const GroupListPage = () => {
   const sections = useMemo(() => {
     const map = new Map<string, Group[]>();
     filtered.forEach((group) => {
-      const key = indexOf(group.name);
+      const key = groupIndexOf(group.name);
       map.set(key, [...(map.get(key) ?? []), group]);
     });
     return Array.from(map.entries());
