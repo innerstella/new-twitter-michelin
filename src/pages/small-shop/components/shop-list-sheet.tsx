@@ -2,7 +2,6 @@ import { Spacer } from '@chakra-ui/react';
 import { ScrollArea, Theme } from '@radix-ui/themes';
 import { motion, useDragControls } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import ReactDOM from 'react-dom';
 import styled from 'styled-components';
 import { Shop } from '../../../model/shop';
 import { useShopFilterStore } from '../../../store/shopFilterStore';
@@ -27,13 +26,11 @@ const ShopListSheet = ({ shops, isLoading }: Props) => {
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [collapsedY, setCollapsedY] = useState(getCollapsedY);
   const [sheetY, setSheetY] = useState(() => getCollapsedY());
-  // body로 포털하는 시트는 React가 이어받지(hydrate) 못한다.
-  // 프리렌더링 HTML에 시트가 저장되면 브라우저가 새로 그린 시트와 두 개가 겹치므로,
-  // 브라우저에서 마운트된 뒤에만 그린다.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    if (navigator.userAgent !== 'ReactSnap') setMounted(true);
-  }, []);
+  // 시트는 body 포털이 아니라 페이지 안에 그린다 (#78).
+  // - 포털은 React가 프리렌더링 HTML을 이어받지(hydrate) 못해서 시트가 두 개 겹쳤다 (#64).
+  //   페이지 안에 두면 프리렌더링된 시트를 그대로 이어받으므로 한 개만 보인다.
+  // - 그래서 가게 목록이 프리렌더링 HTML에 글로 들어간다 (애드센스 심사·검색용).
+  // - position: fixed로 화면 아래에 붙인다. 조상에 transform이 없어야 화면 기준으로 붙는다 (Template 참고).
 
   useEffect(() => {
     const handleResize = () => {
@@ -63,9 +60,7 @@ const ShopListSheet = ({ shops, isLoading }: Props) => {
     }
   }, [selectedShop, selectedShopSource, collapsedY]);
 
-  if (!mounted) return null;
-
-  return ReactDOM.createPortal(
+  return (
     <Theme accentColor="green">
       <Overlay ref={constraintsRef}>
         <Sheet
@@ -102,8 +97,7 @@ const ShopListSheet = ({ shops, isLoading }: Props) => {
           </ScrollArea>
         </Sheet>
       </Overlay>
-    </Theme>,
-    document.body
+    </Theme>
   );
 };
 
