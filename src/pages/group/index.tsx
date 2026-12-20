@@ -40,13 +40,13 @@ const GroupPage = () => {
       />
       <MainContainer>
         <Bar title={`# ${group}`} right={<MyGroupButton group={group} />} />
-        <GroupIntro group={group} />
         <PlaceSearch page="group" group={group} />
+        <GroupIntro group={group} />
         <div className="margin25" />
         <div id={TAG_LIST_ID}>
           <TagList group={group} />
         </div>
-        <GroupLinks group={group} />
+        <GroupLinks />
       </MainContainer>
     </Template>
   );
