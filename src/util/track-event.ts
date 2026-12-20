@@ -6,6 +6,7 @@
  */
 export type TrackEventName =
   | 'search_x' // X(트위터) 검색으로 이동 (홈·그룹 검색, 해시태그 시트)
+  | 'click_search_fallback' // X 검색 뒤 대체 동선 링크 클릭 (#59)
   | 'click_recommend_hashtag' // 추천 해시태그 → 그룹 페이지 이동
   | 'click_hashtag' // 해시태그 배지 클릭 (바텀시트 열림)
   | 'copy_hashtag' // 바텀시트에서 태그 복사
