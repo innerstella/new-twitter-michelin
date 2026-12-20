@@ -10,7 +10,7 @@ export const KEYWORDS: { label: string; value: Keyword }[] = [
   { label: '🥜 고소', value: '고소' },
 ];
 
-/** DB 행(Supabase hotpot_source) → Recipe. 재료는 배열(`ingredients`)이 기본이고, 쉼표 문자열도 받는다 */
+/** DB 행(Supabase hotpot_sauce) → Recipe. 재료는 배열(`ingredients`)이 기본이고, 쉼표 문자열도 받는다 */
 export const toRecipe = (id: string, data: Record<string, unknown>): Recipe => {
   const raw = data.ingredients;
   const ingredient: string[] = Array.isArray(raw)
@@ -83,7 +83,7 @@ export const HOTPOT_COLUMNS = 'id, name, keyword, ingredients, view';
 const fetchRecipes = () => {
   if (!cache) {
     cache = Promise.resolve(
-      supabase.from('hotpot_source').select(HOTPOT_COLUMNS)
+      supabase.from('hotpot_sauce').select(HOTPOT_COLUMNS)
     )
       .then(({ data, error }) => {
         if (error) throw error;

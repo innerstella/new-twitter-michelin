@@ -50,7 +50,7 @@ const HotpotDetailPage = () => {
 
     const fetchDetail = async () => {
       const { data, error } = await supabase
-        .from('hotpot_source')
+        .from('hotpot_sauce')
         .select(HOTPOT_COLUMNS)
         .eq('id', id)
         .maybeSingle();
@@ -70,7 +70,7 @@ const HotpotDetailPage = () => {
       });
       // 같은 기기는 하루 한 번, 봇은 건너뜀 (#84). +1만 하는 DB 함수로 올린다 (#93)
       if (shouldCountView(data.id)) {
-        await supabase.rpc('increment_hotpot_view', { source_id: data.id });
+        await supabase.rpc('increment_hotpot_view', { sauce_id: data.id });
       }
     };
     fetchDetail();

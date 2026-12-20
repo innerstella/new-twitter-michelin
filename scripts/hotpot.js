@@ -1,4 +1,4 @@
-// 훠궈 소스 목록(src/data/hotpot.json)을 DB(Supabase hotpot_source)에서 받아 온다. `npm run build` 전에 자동 실행(prebuild).
+// 훠궈 소스 목록(src/data/hotpot.json)을 DB(Supabase hotpot_sauce)에서 받아 온다. `npm run build` 전에 자동 실행(prebuild).
 //
 // 상세 페이지(/hotpot/detail/:id)를 프리렌더링하고 sitemap에 넣으려면 빌드 때 소스 id 목록이 필요하다 (#49).
 // 홈의 인기 소스 TOP 3(src/data/hotpot-top.json)도 같이 만든다 (#91). 조회수는 빌드 시점 값이다.
@@ -35,7 +35,7 @@ const toRecipe = (row) => ({
 });
 
 const fetchAll = async () => {
-  const url = new URL('/rest/v1/hotpot_source', supabaseUrl);
+  const url = new URL('/rest/v1/hotpot_sauce', supabaseUrl);
   url.searchParams.set('select', 'id,name,keyword,ingredients,view');
   const res = await fetch(url, {
     headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
