@@ -58,12 +58,7 @@ const SearchFallback = ({ page, group }: Props) => {
     <Box>
       <p className="title">X에서 결과가 안 보였나요?</p>
       {/* 사실만 말한다: X 검색은 로그인해야 보이고, 아래 링크는 이 사이트 안의 정보다 (#59) */}
-      <p className="desc">
-        X 검색 결과는 X에 로그인해야만 보여요. 아래 정보는 이 사이트에서 바로 볼
-        수 있어요.
-        {page === 'group' &&
-          ' 해시태그를 눌러 X에서 글을 찾을 때도 로그인이 필요해요.'}
-      </p>
+      <p className="desc">X 검색 결과는 X에 로그인해야 보여요</p>
       <ul>
         {linksFor(page, group).map(({ destination, label, to }) => (
           <li key={destination}>

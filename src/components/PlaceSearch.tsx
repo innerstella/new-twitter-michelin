@@ -64,9 +64,7 @@ const PlaceSearch = ({ page, group }: Props) => {
       <div className="info-container">
         <span className="material-symbols-outlined info-text">info</span>
         <span className="info-text">
-          검색 버튼을 누르면 X(트위터)로 이동해요.
-          <br />
-          X에 로그인해야 검색 결과가 보여요.
+          검색하면 X로 이동해요. 로그인해야 결과가 보여요
         </span>
       </div>
 
