@@ -1,62 +1,32 @@
 import { Link } from 'react-router-dom';
 import { styled } from 'styled-components';
-import hotpotData from '../../../data/hotpot.json';
 
 type MenuItem = {
   to: string;
   /** Material Symbols 아이콘 이름 */
   icon: string;
-  title: string;
-  desc: string;
+  /** 한 행에 4개가 들어가도록 짧게 (320px 화면에서 칸 너비 약 61px) */
+  label: string;
 };
 
-/** 홈 메뉴 (#95). 설명은 사실만 적는다. 훠궈 소스 개수는 빌드 때 받은 목록에서 센다 */
+/** 홈 메뉴 (#95) */
 const MENU: MenuItem[] = [
-  {
-    to: '/group-list',
-    icon: 'groups',
-    title: '그룹별로 보기',
-    desc: '그룹 맛집 해시태그',
-  },
-  {
-    to: '/recommend',
-    icon: 'auto_awesome',
-    title: '추천 해시태그 보기',
-    desc: '검색에 쓰기 좋은 태그 모음',
-  },
-  {
-    to: '/smallshop',
-    icon: 'storefront',
-    title: '소상공인 찾기',
-    desc: '지도와 목록으로',
-  },
-  {
-    to: '/hotpot',
-    icon: 'ramen_dining',
-    title: '훠궈 소스 백과사전',
-    desc: `소스 레시피 ${hotpotData.length}개`,
-  },
+  { to: '/group-list', icon: 'groups', label: '그룹별' },
+  { to: '/recommend', icon: 'auto_awesome', label: '추천 태그' },
+  { to: '/smallshop', icon: 'storefront', label: '소상공인' },
+  { to: '/hotpot', icon: 'ramen_dining', label: '훠궈 소스' },
 ];
 
 const HomeMenu = () => (
   <Nav aria-label="메뉴">
     <ul>
-      {MENU.map(({ to, icon, title, desc }) => (
+      {MENU.map(({ to, icon, label }) => (
         <li key={to}>
           <Link to={to}>
             <span className="icon material-symbols-outlined" aria-hidden="true">
               {icon}
             </span>
-            <span className="text">
-              <span className="title">{title}</span>
-              <span className="desc">{desc}</span>
-            </span>
-            <span
-              className="chevron material-symbols-outlined"
-              aria-hidden="true"
-            >
-              chevron_right
-            </span>
+            <span className="label">{label}</span>
           </Link>
         </li>
       ))}
@@ -67,10 +37,11 @@ const HomeMenu = () => (
 export default HomeMenu;
 
 const Nav = styled.nav`
+  width: 100%;
   font-family: 'SUIT', sans-serif;
   ul {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 8px;
     margin: 0;
     padding: 0;
@@ -78,9 +49,11 @@ const Nav = styled.nav`
   }
   a {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
+    gap: 6px;
+    height: 100%;
+    padding: 12px 4px;
     border: 1px solid var(--tm-border);
     border-radius: 12px;
     background-color: var(--tm-surface);
@@ -91,7 +64,6 @@ const Nav = styled.nav`
     }
   }
   .icon {
-    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -102,24 +74,10 @@ const Nav = styled.nav`
     color: var(--tm-text-secondary);
     font-size: 22px;
   }
-  .text {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .title {
-    font-size: 15px;
+  .label {
+    font-size: 12px;
     font-weight: 700;
-  }
-  .desc {
-    font-size: 13px;
-    color: var(--tm-text-subtle);
-  }
-  .chevron {
-    flex-shrink: 0;
-    font-size: 20px;
-    color: var(--tm-text-faint);
+    text-align: center;
+    word-break: keep-all;
   }
 `;
