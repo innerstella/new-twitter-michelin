@@ -1,6 +1,5 @@
-import { collection, getDocs } from 'firebase/firestore/lite';
 import { useEffect, useState } from 'react';
-import { db } from '../fbase';
+import { supabase } from '../../../lib/supabase';
 import { Keyword, Recipe } from '../types';
 
 export const KEYWORDS: { label: string; value: Keyword }[] = [
@@ -11,7 +10,7 @@ export const KEYWORDS: { label: string; value: Keyword }[] = [
   { label: '🥜 고소', value: '고소' },
 ];
 
-/** Firestore 문서 → Recipe. 재료는 배열(`ingredients`)이 기본이고, 예전 문서는 쉼표 문자열일 수 있다 */
+/** DB 행(Supabase hotpot_sauce) → Recipe. 재료는 배열(`ingredients`)이 기본이고, 쉼표 문자열도 받는다 */
 export const toRecipe = (id: string, data: Record<string, unknown>): Recipe => {
   const raw = data.ingredients;
   const ingredient: string[] = Array.isArray(raw)
@@ -78,12 +77,18 @@ export const searchRecipes = (recipes: Recipe[], query: string) => {
 // 목록·검색·상세의 추천이 같은 데이터를 쓰므로 한 번만 불러와 공유한다
 let cache: Promise<Recipe[]> | null = null;
 
+/** 앱이 쓰는 칸만 읽는다 (#93) */
+export const HOTPOT_COLUMNS = 'id, name, keyword, ingredients, view';
+
 const fetchRecipes = () => {
   if (!cache) {
-    cache = getDocs(collection(db, 'source'))
-      .then((snapshot) =>
-        snapshot.docs.map((doc) => toRecipe(doc.id, doc.data()))
-      )
+    cache = Promise.resolve(
+      supabase.from('hotpot_sauce').select(HOTPOT_COLUMNS)
+    )
+      .then(({ data, error }) => {
+        if (error) throw error;
+        return (data ?? []).map((row) => toRecipe(row.id, row));
+      })
       .catch((error) => {
         cache = null; // 실패하면 다음에 다시 시도
         throw error;
