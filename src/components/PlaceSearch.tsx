@@ -108,15 +108,21 @@ const SearchContainer = styled.div`
   .info-container {
     margin-top: 8px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 4px;
     .info-text {
       color: var(--tm-text-secondary);
       font-size: 14px;
-      line-height: 1.4;
+      line-height: 20px;
     }
+    /* 아이콘 박스를 글줄 높이와 같게 두어 가운데를 맞춘다 */
     .material-symbols-outlined {
       font-size: 18px;
+      width: 18px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
   }
 `;
