@@ -1,6 +1,5 @@
 import { Badge, Card, Flex, IconButton, Text } from '@radix-ui/themes';
 import { useToast } from '@chakra-ui/react';
-import { doc, getDoc, increment, updateDoc } from 'firebase/firestore/lite';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
@@ -9,9 +8,14 @@ import hotpotData from '../../../data/hotpot.json';
 import Template from '../../../templates';
 import NotFoundPage from '../../not-found';
 import Bar from '../../group/components/Bar';
-import { db } from '../fbase';
+import { supabase } from '../../../lib/supabase';
 import { Recipe } from '../types';
-import { parseIngredient, toRecipe, useRecipes } from '../lib/recipes';
+import {
+  HOTPOT_COLUMNS,
+  parseIngredient,
+  toRecipe,
+  useRecipes,
+} from '../lib/recipes';
 import { shouldCountView } from '../lib/view-count';
 import trackEvent from '../../../util/track-event';
 
@@ -19,7 +23,7 @@ const isSnapshot = () => navigator.userAgent === 'ReactSnap';
 
 /**
  * 빌드 때 받아 둔 소스 (#49). 프리렌더링 HTML과 브라우저의 첫 화면이 같은 내용을 그리도록 처음 값으로 쓰고,
- * 그다음 Firestore에서 새로 불러온다. 조회수는 상세 화면에 보이지 않으므로 0으로 둔다.
+ * 그다음 DB(Supabase)에서 새로 불러온다. 조회수는 상세 화면에 보이지 않으므로 0으로 둔다.
  */
 const staticRecipe = (id?: string): Recipe | null => {
   const found = hotpotData.find((r) => r.id === id);
@@ -33,7 +37,7 @@ const HotpotDetailPage = () => {
   const [recipe, setRecipe] = useState<Recipe | null>(() => staticRecipe(id));
   // 없는 소스 id면 404 화면을 보여 준다. 불러오는 동안(recipe === null)과 구분하려고 따로 둔다.
   const [notFound, setNotFound] = useState(false);
-  // Firestore에서 있는 소스인지 확인했는지. 빌드 뒤 지워진 소스에 광고가 실리지 않게 확인 뒤에만 광고를 켠다
+  // DB에서 있는 소스인지 확인했는지. 빌드 뒤 지워진 소스에 광고가 실리지 않게 확인 뒤에만 광고를 켠다
   const [confirmed, setConfirmed] = useState(false);
   const { recipes } = useRecipes();
   const toast = useToast();
@@ -45,24 +49,28 @@ const HotpotDetailPage = () => {
     setConfirmed(false);
 
     const fetchDetail = async () => {
-      const ref = doc(db, 'source', id);
-      const snap = await getDoc(ref);
-      if (snap.exists()) {
-        const data = snap.data();
-        setRecipe(toRecipe(snap.id, data));
-        setConfirmed(true);
-        // 프리렌더링(빌드) 중에는 조회수를 올리거나 이벤트를 보내지 않는다
-        if (isSnapshot()) return;
-        trackEvent('view_hotpot_recipe', {
-          recipe_id: snap.id,
-          recipe_name: data?.name ?? '',
-        });
-        // 같은 기기는 하루 한 번, 봇은 건너뜀 (#84)
-        if (shouldCountView(snap.id)) {
-          await updateDoc(ref, { view: increment(1) });
-        }
-      } else {
+      const { data, error } = await supabase
+        .from('hotpot_source')
+        .select(HOTPOT_COLUMNS)
+        .eq('id', id)
+        .maybeSingle();
+      // 네트워크 오류 등은 404로 보지 않고 빌드 때 받아 둔 내용을 그대로 보여 준다
+      if (error) return;
+      if (!data) {
         setNotFound(true);
+        return;
+      }
+      setRecipe(toRecipe(data.id, data));
+      setConfirmed(true);
+      // 프리렌더링(빌드) 중에는 조회수를 올리거나 이벤트를 보내지 않는다
+      if (isSnapshot()) return;
+      trackEvent('view_hotpot_recipe', {
+        recipe_id: data.id,
+        recipe_name: data.name ?? '',
+      });
+      // 같은 기기는 하루 한 번, 봇은 건너뜀 (#84). +1만 하는 DB 함수로 올린다 (#93)
+      if (shouldCountView(data.id)) {
+        await supabase.rpc('increment_hotpot_view', { source_id: data.id });
       }
     };
     fetchDetail();
@@ -109,7 +117,7 @@ const HotpotDetailPage = () => {
                 .join(', ')}`
             : '훠궈 소스 조합 레시피를 모아 둔 백과사전입니다.'
         }
-        // Firestore에서 소스를 확인한 뒤에만 광고를 싣는다 (불러오는 중·오류 제외. 없는 소스는 위에서 404)
+        // DB에서 소스를 확인한 뒤에만 광고를 싣는다 (불러오는 중·오류 제외. 없는 소스는 위에서 404)
         ads={confirmed}
       />
       <Wrapper>

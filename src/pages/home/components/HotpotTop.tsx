@@ -8,7 +8,7 @@ const TOP: TopRecipe[] = topData;
 
 /**
  * 홈 인기 훠궈 소스 TOP 3 (#91)
- * - 빌드 때 scripts/hotpot.js가 만든 목록을 쓴다. 홈에서 Firestore를 읽지 않고, 프리렌더 HTML에도 들어간다.
+ * - 빌드 때 scripts/hotpot.js가 만든 목록을 쓴다. 홈에서 DB를 읽지 않고, 프리렌더 HTML에도 들어간다.
  * - 조회수는 빌드 시점 값이다.
  */
 const HotpotTop = () => {
